@@ -22,9 +22,25 @@ const peerServer = ExpressPeerServer(server, {
 });
 app.use('/peerjs', peerServer);
 
+const trainingCallConfig = require('./training-call/server/config');
+
 // Роутинг для страницы training-call (должен быть выше статики)
 app.get('/training-call', (req, res) => {
   res.sendFile(path.join(__dirname, 'training-call', 'views', 'index.html'));
+});
+
+// Конфигурация для training-call
+app.get('/training-call/config', (req, res) => {
+  res.json({
+    peer: {
+      host: req.hostname,
+      port: process.env.PORT || 8080,
+      path: trainingCallConfig.peerPath,
+      secure: req.protocol === 'https',
+      iceServers: trainingCallConfig.iceServers,
+      mode: trainingCallConfig.mode
+    }
+  });
 });
 
 // Статические файлы для training-call
