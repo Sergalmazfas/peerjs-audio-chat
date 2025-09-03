@@ -6,7 +6,8 @@
   "dependencies": {
     "express": "~4.10.2",
     "ejs": "~1.0.0",
-    "uuid": "~2.0.1"
+    "uuid": "~2.0.1",
+    "peer": "^1.0.2"
   },
   "devDependencies": {},
   "author": "Noah Burney",
