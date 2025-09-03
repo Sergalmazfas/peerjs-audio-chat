@@ -3,9 +3,12 @@
   "version": "1.0.0",
   "description": "TalkHint with integrated training call functionality",
   "main": "server.js",
-  "workspaces": ["training-call"],
+  "workspaces": [
+    "training-call"
+  ],
   "dependencies": {
-    "peer": "^1.0.2"
+    "peer": "^1.0.2",
+    "uuid": "^11.1.0"
   },
   "scripts": {
     "start": "node server.js",
