@@ -26,6 +26,14 @@ app.use('/peerjs', peerServer);
 const routes = require('./training-call/server/routes');
 app.use('/', routes);
 
+// Статические файлы для training-call
+app.use('/training-call', express.static(path.join(__dirname, 'training-call', 'public')));
+
+// Роутинг для страницы training-call
+app.get('/training-call', (req, res) => {
+  res.sendFile(path.join(__dirname, 'training-call', 'views', 'index.html'));
+});
+
 // Обработка ошибок
 app.use((err, req, res, next) => {
   console.error('Error:', err);
