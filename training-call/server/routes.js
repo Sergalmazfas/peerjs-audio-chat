@@ -4,6 +4,11 @@ var router = express.Router();
 var config = require('./config');
 var Call = require('./call');
 
+// TalkHint page (должен быть выше маршрута /:id)
+router.get('/talkhint', function(req, res) {
+  res.render('talkhint');
+});
+
 // Create a new Call instance, and redirect
 router.get('/new', function(req, res) {
   var call = Call.create();
