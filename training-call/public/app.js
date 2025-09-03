@@ -13,6 +13,9 @@ fetch('/training-call/config')
   .then(res => res.json())
   .then(config => {
     peerConfig = config.peer;
+    if (peerConfig.mode === 'cloud' && peerConfig.key) {
+      peerConfig.key = peerConfig.key; // Use cloud key
+    }
     status.textContent = `PeerJS mode: ${peerConfig.mode}`;
   })
   .catch(err => {
