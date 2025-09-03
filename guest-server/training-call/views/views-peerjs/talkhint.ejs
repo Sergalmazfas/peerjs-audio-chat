@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalkHint — Phone Call Transcription</title>
+  <link rel="stylesheet" type="text/css" href="/normalize.css">
+  <link rel="stylesheet" type="text/css" href="/talkhint.css">
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Заголовок и кнопка тренировочного звонка -->
+    <div class="header">
+      <button id="trainingCallBtn" class="training-call-btn">Тренировочный звонок</button>
+      <h1>TalkHint — Phone Call Transcription</h1>
+    </div>
+
+    <!-- Поле ввода номера телефона -->
+    <div class="phone-input-section">
+      <div class="input-group">
+        <input type="tel" id="phoneNumber" placeholder="Введите номер телефона" class="phone-input">
+        <button id="callBtn" class="call-btn">Позвонить</button>
+      </div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="main-content">
+      <!-- Сообщения -->
+      <div class="messages-section">
+        <div class="messages-container">
+          <div class="message-group">
+            <h3>HON Messages</h3>
+            <div id="honMessages" class="messages-list"></div>
+          </div>
+          <div class="message-group">
+            <h3>GST Messages</h3>
+            <div id="gstMessages" class="messages-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Подсказки внизу -->
+    <div class="hints-section-bottom">
+      <h3>Подсказки</h3>
+      <div id="hintsContainer" class="hints-container">
+        <!-- Подсказки будут добавляться динамически -->
+      </div>
+    </div>
+
+    <!-- Секция тренировочного звонка (скрыта по умолчанию) -->
+    <div id="trainingCallSection" class="training-call-section" style="display: none;">
+      <h3>Тренировочный звонок</h3>
+      <div class="training-controls">
+        <button id="startTrainingCall" class="start-training-btn">Начать тренировку</button>
+        <button id="joinTrainingCall" class="join-training-btn">Присоединиться к тренировке</button>
+      </div>
+      <div id="trainingStatus" class="training-status"></div>
+      <div id="trainingMessages" class="training-messages"></div>
+    </div>
+  </div>
+
+  <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+  <script src="http://cdn.peerjs.com/0.3/peer.js"></script>
+  <script src="/talkhint.js"></script>
+</body>
+</html>
