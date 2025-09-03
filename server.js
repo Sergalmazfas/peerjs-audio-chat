@@ -2,6 +2,7 @@ const http = require('http');
 const express = require('express');
 const path = require('path');
 const { ExpressPeerServer } = require('peer');
+const WebSocket = require('ws');
 
 // Создаем Express приложение
 const app = express();
@@ -21,6 +22,24 @@ const peerServer = ExpressPeerServer(server, {
   allow_discovery: true
 });
 app.use('/peerjs', peerServer);
+
+// WebSocket сервер для STT
+const wss = new WebSocket.Server({ server, path: '/guest-transcriber' });
+
+wss.on('connection', (ws) => {
+  console.log('[WebSocket] Client connected to /guest-transcriber');
+  ws.on('message', (data) => {
+    console.log('[WebSocket] Received audio chunk, size:', data.length);
+    // Future: Forward to Deepgram or process
+    ws.send('Audio chunk received'); // Placeholder response
+  });
+  ws.on('close', () => {
+    console.log('[WebSocket] Client disconnected from /guest-transcriber');
+  });
+  ws.on('error', (err) => {
+    console.error('[WebSocket] Error:', err);
+  });
+});
 
 const trainingCallConfig = require('./training-call/server/config');
 
