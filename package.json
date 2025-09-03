@@ -1,0 +1,16 @@
+{
+  "name": "talkhint-training-call",
+  "version": "1.0.0",
+  "description": "TalkHint with integrated training call functionality",
+  "main": "server.js",
+  "workspaces": ["training-call"],
+  "dependencies": {
+    "peer": "^1.5.1"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "author": "",
+  "license": "MIT"
+}
