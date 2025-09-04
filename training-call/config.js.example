@@ -1,9 +1,0 @@
-module.exports = {
-  peer: {
-    mode: 'local',                 // 'local' | 'cloud'
-    host: location.hostname,       // при локалке — текущий хост
-    port: location.port || 8080,   // порт сервера
-    path: '/peerjs',               // как смонтировали выше
-    secure: location.protocol === 'https:'
-  }
-};
